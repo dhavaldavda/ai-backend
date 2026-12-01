@@ -3,6 +3,9 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from google import genai
+from google.genai import types
+
+SYSTEM_PROMPT = "You are a helpful assistant. Answer clearly and concisely, in plain English."
 
 load_dotenv()
 
@@ -53,6 +56,9 @@ def chat(req: ChatRequest):
         response = client.models.generate_content(
             model="gemini-3.5-flash-lite",
             contents=req.message,
+            config=types.GenerateContentConfig(
+                system_instruction=SYSTEM_PROMPT
+            )
         )
 
         return {"reply": response.text or "(no reply returned)"}   
