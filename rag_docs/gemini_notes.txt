@@ -1,0 +1,5 @@
+Firebase AI Logic lets a Flutter app call Gemini directly, with no backend server and no API key in the app code. The app is registered with Firebase, App Check protects the call, and the model name is given when the generative model is created.
+
+Function calling lets the model ask for data it does not have. The app declares each tool with a name, a description, and a schema for its arguments. The model replies with a function call, the app runs the matching Dart function, and the result is sent back so the model can write its final answer.
+
+In Week 2 Day 5, two fake tools were proved in Dart: get_weather and find_restaurants. The weather card showed Ahmedabad at 29 degrees and Sunny and dry, and the restaurant cards showed Agashiye at 4.7 and Gordhan Thal at 4.6. The final reply was streamed word by word after the tool turns finished.

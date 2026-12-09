@@ -1,0 +1,5 @@
+Flutter builds user interfaces from widgets. A widget describes what its view should look like given its current configuration and state. When state changes, Flutter rebuilds only the widgets that depend on that state, and the framework compares the new widget tree with the old one to update the screen efficiently.
+
+Streaming in Flutter uses a Stream and a StreamBuilder. The stream emits values over time, and the StreamBuilder rebuilds its child whenever a new value arrives. In Week 2 Day 4, a streamed Gemini reply was shown this way, with each new chunk of text appended to the reply on screen as it arrived.
+
+State management keeps data and the screen in sync. A StatefulWidget holds mutable state in its State object, and setState tells Flutter to rebuild. For larger apps, a bloc or provider holds the state outside the widget, so many screens can read the same data without passing it down by hand.
